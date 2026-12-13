@@ -208,7 +208,14 @@ def test_render_builds_all_files(tmp_path):
     )
     html = (tmp_path / "index.html").read_text(encoding="utf-8")
     assert items[0]["title"][:10] in html
-    assert "애드센스 광고 영역" in html  # placeholder 모드
+    ads_conf = CONFIG.get("ads") or {}
+    ad_client = (ads_conf.get("adsense") or {}).get("client", "")
+    if ads_conf.get("mode") == "live" and ad_client.startswith("ca-pub-"):
+        # live 모드: 실제 애드센스 스니펫이 들어가고 placeholder 는 사라져야 한다
+        assert f"adsbygoogle.js?client={ad_client}" in html
+        assert "애드센스 광고 영역" not in html
+    else:
+        assert "애드센스 광고 영역" in html  # placeholder 모드
     assert "쿠팡파트너스" in html
     assert "{{" not in html  # 템플릿 미치환 변수 없음
     assert result["count"] == len(items)
