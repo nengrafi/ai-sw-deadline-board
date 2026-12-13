@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="{{ site.language|default('ko') }}" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site.name }} · {{ site.tagline }}</title>
+  <meta name="description" content="{{ site.description }}">
+  <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  {% if base_url %}<link rel="canonical" href="{{ base_url }}/">{% endif %}
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ site.name }} · {{ site.tagline }}">
+  <meta property="og:description" content="{{ site.description }}">
+  {% if base_url %}<meta property="og:url" content="{{ base_url }}/">{% endif %}
+  <meta name="twitter:card" content="summary">
+  <link rel="alternate" type="application/rss+xml" title="{{ site.name }} RSS" href="feed.xml">
+  <link rel="stylesheet" href="style.css">
+  {% if ads.mode == 'live' and adsense.client %}
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ adsense.client }}" crossorigin="anonymous"></script>
+  {% endif %}
+  <script type="application/ld+json">{{ schema_json }}</script>
+</head>
+<body>
+  <a class="skip-link" href="#board">본문으로 건너뛰기</a>
+
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="./">
+        <span class="brand__mark" aria-hidden="true">◎</span>
+        <span class="brand__text">
+          <strong>{{ site.name }}</strong>
+          <span>{{ site.tagline }}</span>
+        </span>
+      </a>
+      <div class="site-header__actions">
+        <a class="ghost-btn" href="feed.xml">RSS</a>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="테마 전환" title="라이트/다크 전환">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero__inner">
+        <p class="eyebrow"><span class="dot"></span>매일 자동 업데이트</p>
+        <h1>마감 놓치기 전에,<br><em>AI·SW 공모전</em> 한 번에.</h1>
+        <p class="hero__desc">{{ site.description }}</p>
+        <ul class="hero__stats">
+          <li><strong>{{ total }}</strong><span>진행 중 공고</span></li>
+          <li><strong>{{ soon_count }}</strong><span>7일 내 마감</span></li>
+          <li><strong>{{ source_counts|length }}</strong><span>수집 소스</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="ad-slot" data-ad="top">
+        {% if ad_top %}
+          {{ ad_top }}
+        {% else %}
+          <div class="ad-slot__placeholder">
+            <span class="ad-slot__label">AD</span>
+            <span>애드센스 광고 영역 · <code>config/site.json</code>의 <code>ads.mode</code>를 <code>live</code>로 바꾸면 여기에 표시됩니다.</span>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+
+    <section class="board wrap" id="board">
+      <div class="toolbar">
+        <div class="search">
+          <span class="search__icon" aria-hidden="true">⌕</span>
+          <input id="q" type="search" placeholder="공모전·해커톤·주최로 검색" autocomplete="off" aria-label="검색">
+        </div>
+        <div class="toolbar__row">
+          <div class="chips" id="catChips" role="group" aria-label="카테고리 필터">
+            <button class="chip is-active" data-cat="all" type="button">전체 <span>{{ total }}</span></button>
+            {% for cat in categories %}
+            <button class="chip" data-cat="{{ cat }}" type="button">{{ cat }} <span>{{ category_counts[cat] }}</span></button>
+            {% endfor %}
+          </div>
+          <div class="selects">
+            <label class="select">
+              <span>유형</span>
+              <select id="typeFilter" aria-label="유형 필터">
+                <option value="all">전체 유형</option>
+                {% for t, c in type_counts.items() %}
+                <option value="{{ t }}">{{ t }} ({{ c }})</option>
+                {% endfor %}
+              </select>
+            </label>
+            <label class="select">
+              <span>정렬</span>
+              <select id="sortBy" aria-label="정렬">
+                <option value="deadline">마감 임박순</option>
+                <option value="dday">여유 있는 순</option>
+                <option value="title">이름순</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div class="board__meta">
+          <span id="countLabel">{{ total }}건</span>
+          <span class="muted">· {{ generated_at }} KST 기준 · 마감일은 원문 공고 확인 필요</span>
+        </div>
+      </div>
+
+      <div class="cards" id="cards">
+        {% for item in items %}
+        <article class="card" data-category="{{ item.category }}" data-type="{{ item.type }}" data-deadline="{{ item.deadline }}" data-title="{{ item.search_blob }}">
+          <div class="card__head">
+            <div class="card__tags">
+              <span class="tag tag--cat">{{ item.category }}</span>
+              <span class="tag tag--type">{{ item.type }}</span>
+            </div>
+            <span class="dday dday--{{ item.dday.level }}">{{ item.dday.label }}</span>
+          </div>
+          <h3 class="card__title">
+            <a href="{{ item.url }}" target="_blank" rel="noopener nofollow">{{ item.title }}</a>
+          </h3>
+          <dl class="card__meta">
+            {% if item.organization %}<div><dt>주최</dt><dd>{{ item.organization }}</dd></div>{% endif %}
+            {% if item.audience %}<div><dt>대상</dt><dd>{{ item.audience }}</dd></div>{% endif %}
+            {% if item.region %}<div><dt>장소</dt><dd>{{ item.region }}</dd></div>{% endif %}
+            {% if item.prize %}<div><dt>시상</dt><dd>{{ item.prize }}</dd></div>{% endif %}
+          </dl>
+          <div class="card__foot">
+            <span class="card__due">마감 {{ item.dday.date_label }}</span>
+            <span class="card__src">{{ item.source_label }}</span>
+            <a class="card__cta" href="{{ item.url }}" target="_blank" rel="noopener nofollow">원문 보기 →</a>
+          </div>
+        </article>
+        {% if loop.index == 6 %}
+        <div class="ad-slot ad-slot--inline" data-ad="mid">
+          {% if ad_mid %}
+            {{ ad_mid }}
+          {% else %}
+            <div class="ad-slot__placeholder">
+              <span class="ad-slot__label">AD</span>
+              <span>본문 중간 광고 영역</span>
+            </div>
+          {% endif %}
+        </div>
+        {% endif %}
+        {% endfor %}
+      </div>
+
+      <p class="empty" id="empty" hidden>조건에 맞는 공고가 없습니다. 검색어나 필터를 바꿔 보세요.</p>
+    </section>
+
+    <section class="wrap coupon">
+      {% if coupang.banner_html %}
+        <div class="coupon__inner">{{ coupang.banner_html|safe }}</div>
+      {% elif coupang.link_url %}
+        <a class="coupon__card" href="{{ coupang.link_url }}" target="_blank" rel="sponsored noopener">
+          <span class="coupon__label">제휴</span>
+          <span class="coupon__text">
+            <strong>{{ coupang.link_title or '쿠팡파트너스 추천' }}</strong>
+            <span>{{ coupang.link_description or '이 링크를 통해 구매하면 일정액의 수수료를 받을 수 있습니다.' }}</span>
+          </span>
+          <span class="coupon__arrow">→</span>
+        </a>
+      {% else %}
+        <div class="coupon__placeholder">
+          <span class="ad-slot__label">제휴</span>
+          <span>쿠팡파트너스 배너 영역 · <code>config/site.json</code>의 <code>ads.coupang.banner_html</code> 또는 <code>link_url</code>을 채우면 여기에 표시됩니다.</span>
+        </div>
+      {% endif %}
+    </section>
+
+    <section class="wrap guide">
+      <h2>이 보드는 이렇게 만들어집니다</h2>
+      <div class="guide__grid">
+        <div class="guide__item">
+          <span class="guide__num">01</span>
+          <h3>매일 자동 수집</h3>
+          <p>GitHub Actions가 매일 아침 정해진 시각에 공모전·해커톤 공고를 모으고, 접수 마감일을 계산합니다.</p>
+        </div>
+        <div class="guide__item">
+          <span class="guide__num">02</span>
+          <h3>마감 임박순 정리</h3>
+          <p>마감이 지난 공고는 자동으로 빠지고, 남은 날짜가 짧은 순서로 위에서부터 보여 줍니다. 검색·카테고리 필터도 브라우저에서 바로 동작합니다.</p>
+        </div>
+        <div class="guide__item">
+          <span class="guide__num">03</span>
+          <h3>원문 확인은 필수</h3>
+          <p>제목과 마감일은 각 사이트 공고를 인용해 정리한 것입니다. 지원 전 반드시 원문에서 자격·마감 시간을 확인하세요.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="ad-slot" data-ad="bottom">
+        {% if ad_bottom %}
+          {{ ad_bottom }}
+        {% else %}
+          <div class="ad-slot__placeholder">
+            <span class="ad-slot__label">AD</span>
+            <span>하단 광고 영역</span>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="site-footer__top">
+        <div>
+          <strong>{{ site.name }}</strong>
+          <p class="muted">{{ site.description }}</p>
+        </div>
+        <ul class="site-footer__links">
+          <li><a href="feed.xml">RSS</a></li>
+          <li><a href="data.json">데이터(JSON)</a></li>
+          <li><a href="sitemap.xml">사이트맵</a></li>
+          {% if site.github_url %}<li><a href="{{ site.github_url }}" target="_blank" rel="noopener">GitHub</a></li>{% endif %}
+          {% if site.contact_email %}<li><a href="mailto:{{ site.contact_email }}">문의</a></li>{% endif %}
+        </ul>
+      </div>
+
+      <div class="site-footer__sources">
+        <span class="muted">수집 소스</span>
+        {% for name, count in source_counts.items() %}
+        <span class="src-pill">{{ name }} {{ count }}건</span>
+        {% endfor %}
+      </div>
+
+      <p class="disclosure">{{ disclosure.source }}</p>
+      <p class="disclosure">{{ disclosure.affiliate }}</p>
+
+      <div class="site-footer__bottom">
+        <span>© {{ year }} {{ site.name }}</span>
+        <span class="muted">마지막 생성 {{ generated_at }} KST{% if stats.failed_sources %} · 일부 소스 수집 실패{% endif %}</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

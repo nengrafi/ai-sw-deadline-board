@@ -5,7 +5,9 @@ venv/
 .env
 .pytest_cache/
 
-# 수집 캐시 (실패 시 대체 데이터로만 쓰입니다)
+# 수집 캐시 (원하면 커밋해서 실패 시 대체 데이터로 써도 됩니다)
 data/cache/*.json
 
-# 생성물(public/)은 Actions 가 매번 새로 만들므로 커밋하지 않아도 됩니다.
+# 생성물은 기본적으로 커밋합니다(GitHub Pages 배포용).
+# 특정 파일만 제외하고 싶으면 아래 주석을 풀어 쓰세요.
+# public/data.json

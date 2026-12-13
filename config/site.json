@@ -1,0 +1,104 @@
+{
+  "site": {
+    "name": "AI·SW 마감보드",
+    "short_name": "AI·SW 마감보드",
+    "tagline": "대학생·주니어를 위한 AI·SW 공모전·해커톤 마감 정리",
+    "description": "국내외 AI·소프트웨어 공모전과 해커톤의 접수 마감일을 매일 아침 자동으로 모아 마감 임박순으로 정리합니다.",
+    "base_url": "https://nengrafi.github.io/ai-sw-deadline-board/",
+    "language": "ko",
+    "contact_email": "",
+    "github_url": "https://github.com/nengrafi/ai-sw-deadline-board"
+  },
+  "filters": {
+    "max_days_ahead": 120,
+    "grace_days": 0,
+    "include_keywords": [
+      "ai", "인공지능", "머신러닝", "딥러닝", "llm", "에이전트", "agent",
+      "데이터", "data", "해커톤", "hackathon", "소프트웨어", "software", "sw",
+      "앱", "app", "웹", "web", "개발", "developer", "코딩", "프로그래밍",
+      "api", "클라우드", "cloud", "보안", "security", "정보보호", "알고리즘",
+      "빅데이터", "로봇", "자율주행", "블록체인", "반도체", "it", "tech",
+      "디지털", "오픈소스", "iot", "메타버스", "게임", "game", "dev"
+    ],
+    "exclude_keywords": ["유치원", "초등학생만", "어린이집", "judges needed", "심사위원 모집"]
+  },
+  "categories": [
+    {
+      "name": "AI·ML",
+      "keywords": [
+        "ai", "인공지능", "머신러닝", "딥러닝", "llm", "생성형", "에이전트", "agent",
+        "machine learning", "ml", "computer vision", "자연어", "nlp", "gpt", "vision"
+      ]
+    },
+    {
+      "name": "데이터",
+      "keywords": [
+        "데이터", "data", "빅데이터", "데이터사이언스", "분석", "analytics", "통계",
+        "sql", "데이터톤", "데이콘", "dacon", "kaggle", "캐글"
+      ]
+    },
+    {
+      "name": "보안",
+      "keywords": [
+        "보안", "security", "정보보호", "해킹", "hacking", "ctf", "취약점", "암호", "privacy", "개인정보"
+      ]
+    },
+    {
+      "name": "개발·앱",
+      "keywords": [
+        "앱", "app", "웹", "web", "개발", "developer", "소프트웨어", "software", "코딩",
+        "프로그래밍", "api", "클라우드", "cloud", "서버", "backend", "frontend", "풀스택",
+        "devops", "오픈소스", "open source", "모바일", "iot", "임베디드"
+      ]
+    },
+    {
+      "name": "게임",
+      "keywords": [
+        "게임", "game", "메타버스", "metaverse", "vr", "ar", "xr", "유니티", "unity", "언리얼"
+      ]
+    },
+    {
+      "name": "창업·아이디어",
+      "keywords": [
+        "창업", "스타트업", "startup", "아이디어", "사업화", "비즈니스", "ir", "피치"
+      ]
+    },
+    {
+      "name": "기타",
+      "keywords": []
+    }
+  ],
+  "sources": {
+    "devpost": {
+      "enabled": true,
+      "pages": 3,
+      "label": "Devpost"
+    },
+    "contestkorea": {
+      "enabled": true,
+      "pages": 1,
+      "queries": ["AI", "인공지능", "해커톤", "데이터"],
+      "label": "콘테스트코리아"
+    }
+  },
+  "ads": {
+    "mode": "placeholder",
+    "adsense": {
+      "client": "",
+      "slot_top": "",
+      "slot_mid": "",
+      "slot_bottom": ""
+    },
+    "coupang": {
+      "enabled_placeholder": true,
+      "banner_html": "",
+      "link_url": "",
+      "link_title": "",
+      "link_description": ""
+    }
+  },
+  "disclosure": {
+    "affiliate": "이 페이지는 쿠팡파트너스 등 제휴 마케팅 활동의 일환으로 일정액의 수수료를 받을 수 있습니다.",
+    "source": "공고 제목·주최 정보는 각 원문 사이트 공고를 인용해 정리한 것이며, 지원 전 반드시 원문에서 마감일과 자격 요건을 확인하세요."
+  }
+}
