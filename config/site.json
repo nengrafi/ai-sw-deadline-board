@@ -82,12 +82,12 @@
     }
   },
   "ads": {
-    "mode": "placeholder",
+    "mode": "live",
     "adsense": {
-      "client": "",
-      "slot_top": "",
-      "slot_mid": "",
-      "slot_bottom": ""
+      "client": "ca-pub-2724337981829723",
+      "slot_top": "2243950456",
+      "slot_mid": "8995246975",
+      "slot_bottom": "6369083635"
     },
     "coupang": {
       "enabled_placeholder": true,
