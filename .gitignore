@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.pytest_cache/
+
+# 수집 캐시 (실패 시 대체 데이터로만 쓰입니다)
+data/cache/*.json
+
+# 생성물(public/)은 Actions 가 매번 새로 만들므로 커밋하지 않아도 됩니다.
