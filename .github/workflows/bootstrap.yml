@@ -12,15 +12,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Extract source package
+      - name: Import source package
         run: |
+          if [ ! -f bootstrap.zip ]; then echo "nothing to import"; exit 0; fi
           python3 -c "import zipfile; zipfile.ZipFile('bootstrap.zip').extractall('.')"
-          rm -f bootstrap.zip
-          rm -f .github/workflows/bootstrap.yml
-      - name: Commit extracted project
-        run: |
+          rm -f bootstrap.zip .github/workflows/daily_update.yml
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "feat: AI·SW 마감보드 - 자동 수집·정적 페이지 스타터"
+          git commit -m "feat: AI SW deadline board starter"
           git push
+
