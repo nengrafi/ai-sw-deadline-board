@@ -1,0 +1,74 @@
+name: Daily curation build & deploy
+
+# 매일 07:00 KST (22:00 UTC) 에 수집·생성 후 GitHub Pages 로 배포합니다.
+# 저장소 Settings → Pages → Source 를 "GitHub Actions" 로 바꿔야 배포가 동작합니다.
+
+on:
+  schedule:
+    - cron: "0 22 * * *"
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pytest
+
+      - name: Run tests
+        run: python -m pytest -q
+
+      # 수집 실패 시 마지막 성공 데이터로 페이지를 만들기 위한 캐시
+      - name: Restore fetch cache
+        uses: actions/cache@v4
+        with:
+          path: data/cache
+          key: curation-cache-${{ github.run_id }}
+          restore-keys: |
+            curation-cache-
+
+      - name: Fetch and build
+        env:
+          TZ: Asia/Seoul
+        run: python scripts/fetch_and_build.py --out public
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+  deploy:
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
